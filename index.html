@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Game Hub - Demos</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --bg-dark: #0F0A1F;
+            --bg-card: #1E1533;
+            --bg-placeholder: #2a204b;
+            --primary: #9F55FF;
+            --primary-glow: rgba(159, 85, 255, 0.3);
+            --text-light: #F0F0F8;
+            --text-muted: #A09CB8;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background: var(--bg-dark);
+            border-bottom: 1px solid var(--bg-card);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-light) !important;
+        }
+
+        /* --- Seção Hero (COM O CARROSSEL) --- */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 0 6rem 0;
+            min-height: 100vh;
+            background: linear-gradient(145deg, var(--bg-dark) 0%, #1c103b 100%);
+            overflow: hidden;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-section .lead {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 1rem auto 2rem;
+            animation: fadeInUp 1s ease-out 0.3s;
+            animation-fill-mode: backwards;
+        }
+        
+        .hero-section .btn {
+            animation: fadeInUp 1s ease-out 0.6s;
+            animation-fill-mode: backwards;
+        }
+        
+        /* --- ESTILOS DO CARROSSEL (Swiper) --- */
+  .project-carousel-container {
+            margin-top: 4rem;
+            max-width: 100%;
+            overflow: hidden;
+            padding-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.8s;
+            animation-fill-mode: forwards; /* <-- CORRIGIDO */
+        }
+
+        .swiper-slide {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Card de Demo (Genérico) */
+        .demo-preview-card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+            max-width: 350px;
+        }
+        .demo-preview-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px var(--primary-glow);
+        }
+
+        /* Card de Demo (Link Clicável para o Modal) */
+        .demo-preview-card-link {
+            display: block;
+            text-decoration: none; /* Remove sublinhado do link */
+            cursor: pointer;
+        }
+        
+        .demo-image-placeholder {
+            height: 180px;
+            background-color: var(--bg-placeholder);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 3rem;
+        }
+        
+        .demo-caption {
+            padding: 1.5rem;
+        }
+
+        .demo-caption h3 {
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .swiper-pagination-bullet-active {
+            background-color: var(--primary) !important;
+        }
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: var(--primary) !important;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            opacity: 1;
+        }
+        
+        /* --- Seções 'Features', 'Stats', 'CTA' --- */
+        
+        .section-title {
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--text-light);
+            font-size: 2.5rem;
+        }
+        .features-section {
+            padding: 6rem 0;
+            background-color: var(--bg-dark);
+            border-top: 1px solid var(--bg-card);
+        }
+        .feature-card {
+            background-color: var(--bg-card);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            height: 100%;
+            border: 1px solid transparent;
+            transition: transform 0.3s ease, border-color 0.3s ease, opacity 0.5s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        .feature-card .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        .feature-card h3 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), #7a29cc);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            color: var(--text-light);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .stat-card h3 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin: 0;
+        }
+        .stat-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+        .feature-card.is-visible,
+        .stat-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .cta-section {
+            padding: 6rem 0;
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(ellipse at 50% 0%, rgba(159, 85, 255, 0.3) 0%, rgba(15, 10, 31, 0) 60%);
+            border-top: 1px solid var(--bg-card);
+        }
+        .cta-section .cta-subtitle { color: var(--primary); font-weight: 600; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .cta-section .cta-title { font-size: 3rem; font-weight: 700; color: var(--text-light); margin: 0.5rem 0 2rem 0; line-height: 1.3; }
+        .btn-primary { background-color: var(--primary); border: none; border-radius: 50px; padding: 0.75rem 2rem; font-weight: 600; text-decoration: none; display: inline-block; transition: background-color 0.3s ease, box-shadow 0.3s ease; }
+        .btn-primary:hover { background-color: #b37cff; box-shadow: 0 0 20px var(--primary-glow); }
+
+        /* --- Animações --- */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            .hero-section { padding-top: 6rem; min-height: auto; }
+            .hero-section h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .cta-section .cta-title { font-size: 2.25rem; }
+            .swiper-button-next, .swiper-button-prev { display: none !important; }
+        }
+
+        /* --- CSS: Estilos do Modal e Jogo --- */
+        #pongGame {
+            background: #0F0A1F;
+            border: 2px solid var(--primary);
+            max-width: 100%; /* Responsivo */
+            cursor: none; 
+        }
+        /* */
+        #macaGame {
+            background: #000;
+            border: 2px solid var(--primary);
+            max-width: 100%;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            border: 1px solid var(--primary);
+            color: var(--text-light);
+        }
+        .modal-header {
+            border-bottom: 1px solid var(--bg-placeholder);
+        }
+        .btn-close-white {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-robot"></i> Matemática II</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            
+            <h1>Programação - A Analogia dos Códigos</h1>
+            <p class="lead">
+                Projetos elaborados por alunos do 3º ano B - 2025
+            </p>
+            <a href="#features" class="btn btn-primary btn-lg">Ver Recursos</a>
+
+            <div class="project-carousel-container">
+                <div class="swiper">
+                    <div class="swiper-wrapper">
+                        
+<div class="swiper-slide">
+                            <a class="demo-preview-card demo-preview-card-link" data-bs-toggle="modal" data-bs-target="#pongModal">
+                                <img src="classic-retro-ping-pong-game-html-css-js.png" class="demo-image-preview" alt="Pré-visualização Jogo Pong">
+                                <div class="demo-caption">
+                                    <h3>Demo Jogo 1: "Pong"</h3>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <a class="demo-preview-card demo-preview-card-link" data-bs-toggle="modal" data-bs-target="#macaModal">
+                                <div class="demo-image-placeholder"><i class="bi bi-apple"></i></div>
+                                <div class="demo-caption">
+                                    <h3>Demo Jogo 2: "Jogo da Maçã"</h3>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="demo-preview-card">
+                                <div class="demo-image-placeholder"><i class="bi bi-image-fill"></i></div>
+                                <div class="demo-caption">
+                                    <h3>Demo Jogo 3</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="demo-preview-card">
+                                <div class="demo-image-placeholder"><i class="bi bi-image-fill"></i></div>
+                                <div class="demo-caption">
+                                    <h3>Demo Jogo 4</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="demo-preview-card">
+                                <div class="demo-image-placeholder"><i class="bi bi-image-fill"></i></div>
+                                <div class="demo-caption">
+                                    <h3>Demo Jogo 5</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="demo-preview-card">
+                                <div class="demo-image-placeholder"><i class="bi bi-image-fill"></i></div>
+                                <div class="demo-caption">
+                                    <h3>Demo Jogo 6</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="demo-preview-card">
+                                <div class="demo-image-placeholder"><i class="bi bi-image-fill"></i></div>
+                                <div class="demo-caption">
+                                    <h3>Demo Jogo 7</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="demo-preview-card">
+                                <div class="demo-image-placeholder"><i class="bi bi-image-fill"></i></div>
+                                <div class="demo-caption">
+                                    <h3>Demo Jogo 8</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="demo-preview-card">
+                                <div class="demo-image-placeholder"><i class="bi bi-image-fill"></i></div>
+                                <div class="demo-caption">
+                                    <h3>Demo Jogo 9</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <div class="demo-preview-card">
+                                <div class="demo-image-placeholder"><i class="bi bi-image-fill"></i></div>
+                                <div class="demo-caption">
+                                    <h3>Demo Jogo 10</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
+            </div>
+            
+        </div> </header>
+
+    <main>
+        <section id="features" class="features-section">
+            <div class="container">
+                <h2 class="section-title">Recursos do Projeto</h2>
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="feature-card animate-on-scroll">
+                            <div class="feature-icon"><i class="bi bi-bootstrap"></i></div>
+                            <h3>Bootstrap 5</h3>
+                            <p>Layout responsivo e moderno construído com a framework mais popular.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="feature-card animate-on-scroll" style="transition-delay: 0.1s;">
+                            <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+                            <h3>Carregamento Rápido</h3>
+                            <p>Otimizado para performance, garantindo a melhor experiência.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="feature-card animate-on-scroll" style="transition-delay: 0.2s;">
+                            <div class="feature-icon"><i class="bi bi-phone"></i></div>
+                            <h3>Design Responsivo</h3>
+                            <p>Adapta-se perfeitamente a celulares, tablets e desktops.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4 mt-4 mt-lg-5">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="stat-card animate-on-scroll" style="transition-delay: 0.3s;">
+                            <h3>3º Ano B</h3>
+                            <p>Turma 2025</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="stat-card animate-on-scroll" style="transition-delay: 0.4s;">
+                            <h3>+10</h3>
+                            <p>Projetos Entregues</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="stat-card animate-on-scroll" style="transition-delay: 0.5s;">
+                            <h3>100%</h3>
+                            <p>Código Aberto</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section text-center">
+            <div class="container">
+                <p class="cta-subtitle">Matemática II & Programação</p>
+                <h2 class="cta-title">Construa um site incrível<br>em pouco tempo!</h2>
+                <a href="#" class="btn btn-primary btn-lg">Ver Github</a>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal fade" id="pongModal" tabindex="-1" aria-labelledby="pongModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="pongModalLabel">Demo: Jogo Pong (Mova o mouse)</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center" style="padding: 1rem;">
+                    <canvas id="pongGame"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="macaModal" tabindex="-1" aria-labelledby="macaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="macaModalLabel">Demo: Jogo da Maçã (Use as setas)</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center" style="padding: 1rem; background: #000;">
+                    <canvas id="macaGame"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // 1. INICIALIZAÇÃO DO SWIPER (CARROSSEL)
+            // CORREÇÃO: loop removido e breakpoints ajustados para responsividade
+            const swiper = new Swiper('.swiper', {
+                // Configuração Padrão (Mobile)
+                slidesPerView: 1,
+                spaceBetween: 20,
+                
+                // loop: true, // REMOVIDO: Isso impedia os modais de abrirem
+                
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                // Breakpoints (Telas maiores)
+                breakpoints: {
+                    // Quando a tela for >= 768px
+                    768: { 
+                        slidesPerView: 2, 
+                        spaceBetween: 30 
+                    },
+                    // Quando a tela for >= 992px
+                    992: { 
+                        slidesPerView: 3, 
+                        spaceBetween: 30 
+                    }
+                }
+            });
+
+            // 2. Animação de "fade-in" ao rolar (para as outras seções)
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            animatedElements.forEach(el => { observer.observe(el); });
+
+
+            // 3. LÓGICA DO JOGO PONG (Original)
+            const canvas = document.getElementById('pongGame');
+            const context = canvas.getContext('2d');
+
+            canvas.width = 750;
+            canvas.height = 450; 
+
+            let gameRunning = false; 
+            let animationFrameId; 
+
+            const ball = {
+                x: canvas.width / 2,
+                y: canvas.height / 2,
+                radius: 10,
+                speed: 6,
+                dx: 6, 
+                dy: -6 
+            };
+
+            const player = {
+                x: 10,
+                y: (canvas.height - 100) / 2,
+                width: 10,
+                height: 100,
+                score: 0
+            };
+
+            const computer = {
+                x: canvas.width - 20,
+                y: (canvas.height - 100) / 2,
+                width: 10,
+                height: 100,
+                score: 0
+            };
+
+            function drawRect(x, y, w, h, color) {
+                context.fillStyle = color;
+                context.fillRect(x, y, w, h);
+            }
+
+            function drawCircle(x, y, r, color) {
+                context.fillStyle = color;
+                context.beginPath();
+                context.arc(x, y, r, 0, Math.PI * 2, false);
+                context.closePath();
+                context.fill();
+            }
+
+            function drawNet() {
+                context.beginPath();
+                context.setLineDash([10, 10]);
+                context.moveTo(canvas.width / 2, 0);
+                context.lineTo(canvas.width / 2, canvas.height);
+                context.strokeStyle = 'var(--text-muted)';
+                context.stroke();
+                context.setLineDash([]);
+            }
+
+            function drawText(text, x, y, color) {
+                context.fillStyle = color;
+                context.font = "50px 'Poppins'";
+                context.textAlign = "center";
+                context.fillText(text, x, y);
+            }
+
+            function render() {
+                drawRect(0, 0, canvas.width, canvas.height, "#0F0A1F");
+                drawNet();
+                drawText(player.score, canvas.width / 4, 60, 'var(--primary)');
+                drawText(computer.score, (3 * canvas.width) / 4, 60, 'var(--primary)');
+                drawRect(player.x, player.y, player.width, player.height, 'var(--text-light)');
+                drawRect(computer.x, computer.y, computer.width, computer.height, 'var(--text-light)');
+                drawCircle(ball.x, ball.y, ball.radius, 'var(--text-light)');
+            }
+
+            function update() {
+                ball.x += ball.dx;
+                ball.y += ball.dy;
+
+                if (ball.y + ball.radius > canvas.height || ball.y - ball.radius < 0) {
+                    ball.dy = -ball.dy;
+                }
+
+                if (ball.x + ball.radius > canvas.width) {
+                    player.score++;
+                    resetBall();
+                } else if (ball.x - ball.radius < 0) {
+                    computer.score++;
+                    resetBall();
+                }
+
+                let paddle = (ball.x < canvas.width / 2) ? player : computer;
+                if (collision(ball, paddle)) {
+                    let collidePoint = (ball.y - (paddle.y + paddle.height / 2));
+                    collidePoint = collidePoint / (paddle.height / 2);
+                    let angleRad = (Math.PI / 4) * collidePoint;
+                    
+                    let direction = (ball.x < canvas.width / 2) ? 1 : -1;
+                    ball.dx = direction * ball.speed * Math.cos(angleRad);
+                    ball.dy = ball.speed * Math.sin(angleRad);
+                }
+                
+                computer.y += (ball.y - (computer.y + computer.height / 2)) * 0.1; 
+                
+                if(computer.y < 0) computer.y = 0;
+                if(computer.y + computer.height > canvas.height) computer.y = canvas.height - computer.height;
+            }
+
+            function collision(b, p) {
+                p.top = p.y;
+                p.bottom = p.y + p.height;
+                p.left = p.x;
+                p.right = p.x + p.width;
+                b.top = b.y - b.radius;
+                b.bottom = b.y + b.radius;
+                b.left = b.x - b.radius;
+                b.right = b.x + b.radius;
+                return p.left < b.right && p.top < b.bottom && p.right > b.left && p.bottom > b.top;
+            }
+
+            function resetBall() {
+                ball.x = canvas.width / 2;
+                ball.y = canvas.height / 2;
+                ball.speed = 6;
+                ball.dx = -ball.dx; 
+            }
+
+            function gameLoop() {
+                if (!gameRunning) return; 
+                update();
+                render();
+                animationFrameId = requestAnimationFrame(gameLoop);
+            }
+
+            canvas.addEventListener('mousemove', (evt) => {
+                let rect = canvas.getBoundingClientRect();
+                let newY = evt.clientY - rect.top - (player.height / 2);
+                
+                if(newY < 0) newY = 0;
+                if(newY + player.height > canvas.height) newY = canvas.height - player.height;
+                
+                player.y = newY;
+            });
+            
+            // Listeners do Modal PONG
+            const pongModal = document.getElementById('pongModal');
+            
+            pongModal.addEventListener('shown.bs.modal', () => {
+                gameRunning = true;
+                resetBall();
+                player.score = 0;
+                computer.score = 0;
+                gameLoop(); 
+            });
+            
+            pongModal.addEventListener('hide.bs.modal', () => {
+                gameRunning = false;
+                if (animationFrameId) {
+                    cancelAnimationFrame(animationFrameId); 
+                }
+            });
+
+
+            // ---------------------------------------------
+            // 4. LÓGICA DO JOGO DA MAÇÃ (SNAKE)
+            // ---------------------------------------------
+
+            const macaCanvas = document.getElementById('macaGame');
+            const macaContext = macaCanvas.getContext('2d');
+
+            let macaGameRunning = true;
+            let macaGameLoop;
+            
+            const gridSize = 20; 
+            macaCanvas.width = 400; 
+            macaCanvas.height = 400; 
+
+            let snake = [ { x: 10 * gridSize, y: 10 * gridSize } ];
+            let dx = gridSize; 
+            let dy = 0; 
+            let changingDirection = false;
+            let apple = { x: 0, y: 0 };
+            let macaScore = 0;
+            function startMacaGame() {
+                snake = [{ x: 10 * gridSize, y: 10 * gridSize }];
+                dx = gridSize;
+                dy = 0;
+                macaScore = 0;
+                generateApple();
+                
+                if (macaGameLoop) clearInterval(macaGameLoop);
+                macaGameLoop = setInterval(mainGameLoop, 100); 
+            }
+
+            function mainGameLoop() {
+                if (!macaGameRunning) return;
+                
+                changingDirection = false;
+                updateSnake();
+                if (checkGameOver()) {
+                    macaGameRunning = false;
+                    clearInterval(macaGameLoop);
+                    drawGameOver(); 
+                    return;
+                }
+                drawMacaGame();
+            }
+
+            function updateSnake() {
+                const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+                snake.unshift(head); 
+
+                if (snake[0].x === apple.x && snake[0].y === apple.y) {
+                    macaScore++;
+                    generateApple();
+                } else {
+                    snake.pop(); 
+                }
+            }
+
+            function drawMacaGame() {
+                macaContext.fillStyle = '#0F0A1F'; 
+                macaContext.fillRect(0, 0, macaCanvas.width, macaCanvas.height);
+                
+                macaContext.fillStyle = '#FF5555'; 
+                macaContext.fillRect(apple.x, apple.y, gridSize, gridSize);
+                
+                macaContext.fillStyle = '#55FF99'; 
+                snake.forEach(part => {
+                    macaContext.fillRect(part.x, part.y, gridSize, gridSize);
+                });
+                
+                macaContext.fillStyle = 'var(--text-light)';
+                macaContext.font = "20px 'Poppins'";
+                macaContext.textAlign = "left";
+                macaContext.fillText("Score: " + macaScore, 10, 25);
+            }
+
+            function generateApple() {
+                apple.x = Math.floor(Math.random() * (macaCanvas.width / gridSize)) * gridSize;
+                apple.y = Math.floor(Math.random() * (macaCanvas.height / gridSize)) * gridSize;
+                
+                snake.forEach(part => {
+                    if (part.x === apple.x && part.y === apple.y) {
+                        generateApple();
+                    }
+                });
+            }
+
+            function checkGameOver() {
+                const hitLeftWall = snake[0].x < 0;
+                const hitRightWall = snake[0].x >= macaCanvas.width;
+                const hitTopWall = snake[0].y < 0;
+                const hitBottomWall = snake[0].y >= macaCanvas.height;
+                
+                if (hitLeftWall || hitRightWall || hitTopWall || hitBottomWall) {
+                    return true;
+                }
+                
+                for (let i = 4; i < snake.length; i++) {
+                    if (snake[i].x === snake[0].x && snake[i].y === snake[0].y) {
+                        return true;
+                    }
+                }
+                
+                return false;
+            }
+
+            function drawGameOver() {
+                macaContext.fillStyle = 'rgba(15, 10, 31, 0.7)'; 
+                macaContext.fillRect(0, 0, macaCanvas.width, macaCanvas.height);
+                
+                macaContext.fillStyle = 'var(--text-light)';
+                macaContext.font = "40px 'Poppins'";
+                macaContext.textAlign = "center";
+                macaContext.fillText("Game Over", macaCanvas.width / 2, macaCanvas.height / 2 - 20);
+                
+                macaContext.font = "20px 'Poppins'";
+                macaContext.fillText("Score: " + macaScore, macaCanvas.width / 2, macaCanvas.height / 2 + 20);
+                
+                macaContext.font = "16px 'Poppins'";
+                macaContext.fillText("Feche o modal para tentar de novo", macaCanvas.width / 2, macaCanvas.height / 2 + 60);
+            }
+
+            // Listener de Teclado (Controla o Jogo da Maçã)
+            document.addEventListener("keydown", (e) => {
+                if (changingDirection || !macaGameRunning) return; 
+                changingDirection = true;
+                
+                const keyPressed = e.key;
+                const goingUp = (dy === -gridSize);
+                const goingDown = (dy === gridSize);
+                const goingRight = (dx === gridSize);
+                const goingLeft = (dx === -gridSize);
+                
+                if (keyPressed === "ArrowLeft" && !goingRight) {
+                    dx = -gridSize;
+                    dy = 0;
+                }
+                if (keyPressed === "ArrowUp" && !goingDown) {
+                    dx = 0;
+                    dy = -gridSize;
+                }
+                if (keyPressed === "ArrowRight" && !goingLeft) {
+                    dx = gridSize;
+                    dy = 0;
+                }
+                if (keyPressed === "ArrowDown" && !goingUp) {
+                    dx = 0;
+                    dy = gridSize;
+                }
+            });
+
+            // ----------------------------------------------------
+            // NOVO CONTEÚDO: Listeners do Modal JOGO DA MAÇÃ
+            // ----------------------------------------------------
+            
+            const macaModal = document.getElementById('macaModal');
+            
+            macaModal.addEventListener('shown.bs.modal', () => {
+                macaGameRunning = true;
+                startMacaGame(); // Reinicia o jogo toda vez que o modal abre
+            });
+            
+            macaModal.addEventListener('hide.bs.modal', () => {
+                macaGameRunning = false;
+                if (macaGameLoop) {
+                    clearInterval(macaGameLoop); // Para o loop do jogo
+                }
+            });
+
+
+        }); // Fim do DOMContentLoaded
+    </script>
+
+</body>
+</html>
